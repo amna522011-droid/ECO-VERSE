@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17271e">
+<meta name="description" content="EcoVerse is a youth-powered environmental awareness platform. Learn, connect and take action.">
+<title>EcoVerse | Your Planet. Your Voice.</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+--dark:#17271e;
+--green:#d8f36a;
+--green2:#a9d44d;
+--cream:#f5f5ed;
+--purple:#c5b5f2;
+--white:#fff;
+--muted:#69766c;
+--border:#e4e8dd;
+--shadow:0 12px 35px rgba(23,39,30,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--cream);
+color:var(--dark);
+line-height:1.6;
+}
+body.ar{font-family:'Cairo',sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{width:min(1160px,90%);margin:auto}
+.hidden{display:none!important}
+
+/* NAVIGATION */
+header{
+position:sticky;top:0;z-index:100;
+background:rgba(245,245,237,.94);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
+.nav{
+min-height:75px;display:flex;align-items:center;
+justify-content:space-between;gap:20px;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#719c39}
+.navlinks{display:flex;gap:24px;align-items:center}
+.navlinks a{font-size:14px;font-weight:700;transition:.2s}
+.navlinks a:hover{color:#719c39}
+.navactions{display:flex;gap:9px;align-items:center}
+.lang{
+background:var(--green);border:0;border-radius:30px;
+padding:10px 15px;font-weight:800;
+}
+.menu-btn{
+display:none;border:0;background:var(--dark);
+color:white;padding:10px 14px;border-radius:12px;
+}
+
+/* GENERAL */
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+gap:8px;padding:14px 22px;border-radius:30px;
+border:0;background:var(--dark);color:white;
+font-weight:800;transition:.2s;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-light{background:white;color:var(--dark)}
+.btn-green{background:var(--green);color:var(--dark)}
+.btn-outline{
+background:transparent;color:var(--dark);
+border:1px solid var(--dark);
+}
+.eyebrow{
+font-size:12px;font-weight:900;
+letter-spacing:2px;text-transform:uppercase;
+}
+.section{padding:85px 0}
+.section-title{
+font-size:clamp(30px,5vw,48px);
+line-height:1.1;letter-spacing:-1.5px;
+margin:12px 0;
+}
+.section-desc{color:var(--muted);max-width:600px}
+.section-head{
+display:flex;justify-content:space-between;
+align-items:end;gap:20px;margin-bottom:32px;
+}
+.tag{
+display:inline-block;padding:6px 12px;
+background:#e8f0dc;border-radius:30px;
+font-size:11px;font-weight:900;letter-spacing:1px;
+}
+
+/* HERO */
+.hero{padding:45px 0 35px}
+.hero-inner{
+background:var(--green);border-radius:32px;
+padding:clamp(35px,7vw,85px);
+position:relative;overflow:hidden;
+min-height:490px;display:flex;align-items:center;
+}
+.hero-content{position:relative;z-index:2;max-width:690px}
+.hero h1{
+font-size:clamp(48px,8vw,92px);
+line-height:.99;letter-spacing:-5px;
+margin:22px 0;
+}
+.hero p{font-size:18px;max-width:520px;margin-bottom:28px}
+.hero-orb{
+position:absolute;width:400px;height:400px;
+right:-80px;bottom:-130px;border-radius:50%;
+background:var(--purple);
+}
+.hero-orb:after{
+content:"";position:absolute;width:230px;height:230px;
+border:2px solid var(--dark);border-radius:50%;
+top:60px;left:65px;
+}
+.hero-stats{
+display:flex;gap:35px;margin-top:35px;
+flex-wrap:wrap;
+}
+.hero-stats strong{display:block;font-size:25px}
+.hero-stats small{font-size:12px;font-weight:700}
+
+/* CARDS */
+.grid{display:grid;gap:18px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+background:white;border:1px solid var(--border);
+border-radius:23px;padding:25px;
+transition:.25s;min-width:0;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card-icon{font-size:35px;margin-bottom:20px}
+.card h3{font-size:21px;margin:12px 0}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.card-meta{font-size:11px;font-weight:900;color:#789c48}
+.card .read{display:inline-block;margin-top:20px;font-weight:800;font-size:13px}
+
+/* FEATURED */
+.featured{
+background:var(--dark);color:white;
+border-radius:30px;padding:55px;
+display:grid;grid-template-columns:1fr 1fr;
+gap:35px;align-items:center;
+}
+.featured-art{
+min-height:280px;border-radius:24px;
+background:linear-gradient(140deg,#b6d65c,#d8f36a,#b9a4ef);
+display:flex;align-items:center;justify-content:center;
+font-size:110px;
+}
+.featured p{color:#c7d0c8;margin:17px 0 25px}
+
+/* TOPICS */
+.topic-card{min-height:240px;position:relative;overflow:hidden}
+.topic-card .big-emoji{
+font-size:55px;position:absolute;
+right:20px;top:18px;opacity:.9;
+}
+.topic-card:nth-child(2){background:#e4def8}
+.topic-card:nth-child(3){background:#e2efc7}
+.topic-card:nth-child(4){background:#d9eaf1}
+.topic-card:nth-child(5){background:#f3e2d1}
+.topic-card:nth-child(6){background:#e7e4c9}
+
+/* ARTICLES */
+.article-card{padding:0;overflow:hidden}
+.article-image{
+height:155px;display:flex;align-items:center;
+justify-content:center;font-size:65px;
+background:#d8f36a;
+}
+.article-card:nth-child(2) .article-image{background:#c5b5f2}
+.article-card:nth-child(3) .article-image{background:#cde6df}
+.article-body{padding:22px}
+.article-body h3{margin:10px 0}
+.article-body p{font-size:13px}
+
+/* COMMUNITY */
+.community-box{
+background:var(--purple);border-radius:30px;
+padding:clamp(25px,5vw,50px);
+}
+textarea,input{
+width:100%;border:1px solid var(--border);
+border-radius:14px;padding:14px;
+background:white;color:var(--dark);outline:none;
+}
+textarea{min-height:115px;resize:vertical}
+textarea:focus,input:focus{border-color:#719c39}
+.post-card{
+background:white;border-radius:18px;
+padding:20px;margin-top:15px;
+}
+.post-head{display:flex;justify-content:space-between;gap:10px}
+.post-card p{margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-actions{display:flex;gap:10px;margin-top:15px}
+.post-actions button{
+background:#f0f2e9;border:0;border-radius:20px;
+padding:8px 13px;font-size:12px;font-weight:800;
+}
+
+/* CHALLENGES */
+.challenge-card{position:relative}
+.challenge-card.done{border:2px solid #83ad43}
+.challenge-card button{margin-top:18px}
+.progress{
+height:10px;background:#e5e9dd;
+border-radius:20px;overflow:hidden;margin:15px 0;
+}
+.progress-fill{height:100%;background:#82a83f;width:0;transition:.3s}
+
+/* QUIZ */
+.quiz-box{
+background:var(--dark);color:white;
+border-radius:27px;padding:35px;
+}
+.quiz-box p{color:#c7d0c8;margin:12px 0 20px}
+.quiz-options{display:flex;gap:12px;flex-wrap:wrap}
+.quiz-options button{
+padding:13px 20px;border-radius:25px;
+border:1px solid #68756b;background:transparent;
+color:white;font-weight:800;
+}
+.quiz-options button:hover{background:var(--green);color:var(--dark)}
+#quizFeedback{margin-top:20px;font-weight:800}
+
+/* SEARCH */
+.search-area{margin-bottom:25px}
+.search-area input{max-width:450px}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.filter-btn{
+border:1px solid var(--border);background:white;
+padding:9px 15px;border-radius:25px;font-weight:700;
+}
+.filter-btn.active{background:var(--dark);color:white}
+
+/* FOOTER */
+footer{background:var(--dark);color:white;padding:55px 0 25px}
+.footer-grid{
+display:grid;grid-template-columns:2fr 1fr 1fr;
+gap:30px;padding-bottom:40px;
+}
+footer p{color:#aebbb0;font-size:14px;margin-top:12px}
+footer h4{margin-bottom:12px}
+footer a{display:block;color:#aebbb0;font-size:14px;margin:8px 0}
+.copyright{
+border-top:1px solid #3a4b3e;
+padding-top:22px;color:#9ba89d;font-size:12px;
+}
+
+/* TOAST */
+.toast{
+position:fixed;bottom:25px;left:50%;
+transform:translateX(-50%);
+background:var(--dark);color:white;
+padding:13px 22px;border-radius:30px;
+z-index:200;box-shadow:var(--shadow);
+}
+
+/* RTL */
+body.ar{direction:rtl}
+body.ar .hero h1{letter-spacing:0}
+body.ar .eyebrow{letter-spacing:0}
+body.ar .navlinks{direction:rtl}
+body.ar .hero-orb{right:auto;left:-80px}
+body.ar .topic-card .big-emoji{right:auto;left:20px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.grid-4{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(2,1fr)}
+.featured{grid-template-columns:1fr}
+.navlinks{gap:12px}
+}
+@media(max-width:650px){
+.menu-btn{display:block}
+.nav{flex-wrap:wrap;padding:12px 0}
+.navlinks{
+display:none;width:100%;flex-direction:column;
+align-items:stretch;padding:15px 0;
+}
+.navlinks.open{display:flex}
+.navlinks a{padding:9px}
+.navactions{margin-left:auto}
+.hero-inner{min-height:540px}
+.hero h1{letter-spacing:-2px}
+.hero-orb{width:230px;height:230px;right:-80px;bottom:-80px}
+.hero-orb:after{width:130px;height:130px;top:45px;left:45px}
+.grid-3,.grid-4{grid-template-columns:1fr}
+.section{padding:60px 0}
+.section-head{align-items:start;flex-direction:column}
+.featured{padding:25px}
+.featured-art{min-height:190px;font-size:75px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.footer-grid>div:first-child{grid-column:1/-1}
+.hero-stats{gap:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">🌱 Eco<span>Verse</span></a>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="navlinks" id="navlinks">
+<a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+<a href="#discover" data-en="Discover" data-ar="اكتشفي">Discover</a>
+<a href="#articles" data-en="Articles" data-ar="مقالات">Articles</a>
+<a href="#challenges" data-en="Challenges" data-ar="التحديات">Challenges</a>
+<a href="#community" data-en="Community" data-ar="المجتمع">Community</a>
+</nav>
+
+<div class="navactions">
+<button class="lang" onclick="toggleLanguage()" id="langButton">العربية</button>
+</div>
+</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero container" id="home">
+<div class="hero-inner">
+<div class="hero-content">
+<span class="eyebrow" data-en="THE FUTURE IS IN OUR HANDS" data-ar="المستقبل بين إيدينا">THE FUTURE IS IN OUR HANDS</span>
+
+<h1 data-en="Your planet. Your voice. Your future." data-ar="كوكبك. صوتك. مستقبلك.">Your planet. Your voice. Your future.</h1>
+
+<p data-en="A new generation. A changing planet. One space to learn, question, connect and take action. Welcome to the environmental movement." data-ar="جيل جديد. كوكب بيتغير. مساحة نتعلم ونسأل ونتواصل ونتحرك فيها. أهلاً بيك في مجتمع التغيير البيئي.">A new generation. A changing planet. One space to learn, question, connect and take action. Welcome to the environmental movement.</p>
+
+<a href="#discover" class="btn" data-en="Explore EcoVerse ↗" data-ar="اكتشفي EcoVerse ↗">Explore EcoVerse ↗</a>
+
+<div class="hero-stats">
+<div><strong>01</strong><small data-en="ONE PLANET" data-ar="كوكب واحد">ONE PLANET</small></div>
+<div><strong>∞</strong><small data-en="POSSIBILITIES" data-ar="فرص لا نهائية">POSSIBILITIES</small></div>
+<div><strong>YOU</strong><small data-en="MATTER" data-ar="إنتِ فارقة">MATTER</small></div>
+</div>
+</div>
+<div class="hero-orb"></div>
+</div>
+</section>
+
+<!-- INTRO -->
+<section class="section container">
+<div class="featured">
+<div>
+<span class="eyebrow" style="color:var(--green)" data-en="WHY ECOVERSE?" data-ar="ليه ECOVERSE؟">WHY ECOVERSE?</span>
+<h2 class="section-title" data-en="Environmental awareness, without the boring part." data-ar="الوعي البيئي من غير ملل.">Environmental awareness, without the boring part.</h2>
+<p data-en="We believe that understanding the planet should be accessible, engaging and open to everyone. No complicated language. No judgment. Just knowledge and action." data-ar="إحنا مؤمنين إن فهم مشاكل الكوكب لازم يكون سهل وممتع ومتاح لكل الناس. من غير تعقيد ولا أحكام. معرفة حقيقية وخطوات عملية.">We believe that understanding the planet should be accessible, engaging and open to everyone. No complicated language. No judgment. Just knowledge and action.</p>
+<a href="#articles" class="btn btn-green" data-en="Start exploring" data-ar="ابدئي الاستكشاف">Start exploring</a>
+</div>
+<div class="featured-art">🌍</div>
+</div>
+</section>
+
+<!-- DISCOVER -->
+<section class="section container" id="discover">
+<div class="section-head">
+<div>
+<span class="eyebrow" data-en="EXPLORE THE PLANET" data-ar="اكتشفي الكوكب">EXPLORE THE PLANET</span>
+<h2 class="section-title" data-en="The issues that matter." data-ar="قضايا بتفرق.">The issues that matter.</h2>
+<p class="section-desc" data-en="Understand the challenges shaping our environment." data-ar="افهمي التحديات اللي بتشكل مستقبل بيئتنا.">Understand the challenges shaping our environment.</p>
+</div>
+</div>
+
+<div class="grid grid-3">
+<div class="card topic-card">
+<div class="big-emoji">🌡️</div>
+<span class="tag">01 / CLIMATE</span>
+<h3 data-en="Climate Change" data-ar="تغير المناخ">Climate Change</h3>
+<p data-en="Rising temperatures, extreme weather and the future of our planet." data-ar="ارتفاع درجات الحرارة والظواهر الجوية المتطرفة ومستقبل الكوكب.">Rising temperatures, extreme weather and the future of our planet.</p>
+</div>
+
+<div class="card topic-card">
+<div class="big-emoji">🌊</div>
+<span class="tag">02 / OCEANS</span>
+<h3 data-en="Ocean Pollution" data-ar="تلوث المحيطات">Ocean Pollution</h3>
+<p data-en="Plastic waste, marine ecosystems and the life beneath the waves." data-ar="النفايات البلاستيكية والأنظمة البحرية والحياة تحت المياه.">Plastic waste, marine ecosystems and the life beneath the waves.</p>
+</div>
+
+<div class="card topic-card">
+<div class="big-emoji">🌳</div>
+<span class="tag">03 / NATURE</span>
+<h3 data-en="Biodiversity" data-ar="التنوع البيولوجي">Biodiversity</h3>
+<p data-en="Why every species and ecosystem plays an important role." data-ar="ليه كل كائن حي وكل نظام بيئي ليه دور مهم.">Why every species and ecosystem plays an important role.</p>
+</div>
+
+<div class="card topic-card">
+<div class="big-emoji">⚡</div>
+<span class="tag">04 / ENERGY</span>
+<h3 data-en="Clean Energy" data-ar="الطاقة النظيفة">Clean Energy</h3>
+<p data-en="Renewable energy and the transition to a cleaner future." data-ar="الطاقة المتجددة والتحول لمستقبل أنظف.">Renewable energy and the transition to a cleaner future.</p>
+</div>
+
+<div class="card topic-card">
+<div class="big-emoji">💧</div>
+<span class="tag">05 / WATER</span>
+<h3 data-en="Water Crisis" data-ar="أزمة المياه">Water Crisis</h3>
+<p data-en="Water scarcity, conservation and access to clean water." data-ar="ندرة المياه والحفاظ عليها وحق الجميع في مياه نظيفة.">Water scarcity, conservation and access to clean water.</p>
+</div>
+
+<div class="card topic-card">
+<div class="big-emoji">♻️</div>
+<span class="tag">06 / WASTE</span>
+<h3 data-en="Waste & Recycling" data-ar="النفايات وإعادة التدوير">Waste & Recycling</h3>
+<p data-en="Reduce waste, reuse materials and rethink consumption." data-ar="تقليل النفايات وإعادة الاستخدام وتغيير عادات الاستهلاك.">Reduce waste, reuse materials and rethink consumption.</p>
+</div>
+</div>
+</section>
+
+<!-- ARTICLES -->
+<section class="section container" id="articles">
+<div class="section-head">
+<div>
+<span class="eyebrow" data-en="THE ECOVERSE JOURNAL" data-ar="مجلة ECOVERSE">THE ECOVERSE JOURNAL</span>
+<h2 class="section-title" data-en="Read. Learn. Rethink." data-ar="اقرئي. اتعلمي. فكري من جديد.">Read. Learn. Rethink.</h2>
+<p class="section-desc" data-en="Explore environmental topics through accessible stories." data-ar="اكتشفي القضايا البيئية من خلال موضوعات سهلة ومفيدة.">Explore environmental topics through accessible stories.</p>
+</div>
+</div>
+
+<div class="search-area">
+<input type="search" id="articleSearch" placeholder="Search articles..." oninput="searchArticles()">
+</div>
+
+<div class="grid grid-3" id="articleGrid">
+
+<article class="card article-card" data-search="climate change global warming temperature">
+<div class="article-image">🌡️</div>
+<div class="article-body">
+<span class="card-meta">CLIMATE / 5 MIN READ</span>
+<h3 data-en="Climate Change: What Is Really Happening?" data-ar="تغير المناخ: إيه اللي بيحصل فعلًا؟">Climate Change: What Is Really Happening?</h3>
+<p data-en="A simple introduction to global warming, its causes and its consequences." data-ar="مقدمة بسيطة عن الاحتباس الحراري وأسبابه وتأثيراته.">A simple introduction to global warming, its causes and its consequences.</p>
+<a class="read" href="https://climate.nasa.gov/" target="_blank" rel="noopener">NASA ↗</a>
+</div>
+</article>
+
+<article class="card article-card" data-search="plastic ocean pollution marine waste">
+<div class="article-image">🌊</div>
+<div class="article-body">
+<span class="card-meta">OCEANS / 4 MIN READ</span>
+<h3 data-en="The Plastic Problem in Our Oceans" data-ar="مشكلة البلاستيك في محيطاتنا">The Plastic Problem in Our Oceans</h3>
+<p data-en="Discover how plastic waste affects marine ecosystems and wildlife." data-ar="اكتشفي تأثير النفايات البلاستيكية على الحياة البحرية.">Discover how plastic waste affects marine ecosystems and wildlife.</p>
+<a class="read" href="https://oceanservice.noaa.gov/" target="_blank" rel="noopener">NOAA ↗</a>
+</div>
+</article>
+
+<article class="card article-card" data-search="renewable energy solar wind clean">
+<div class="article-image">☀️</div>
+<div class="article-body">
+<span class="card-meta">ENERGY / 6 MIN READ</span>
+<h3 data-en="Can Clean Energy Change Our Future?" data-ar="هل الطاقة النظيفة ممكن تغير مستقبلنا؟">Can Clean Energy Change Our Future?</h3>
+<p data-en="Learn about solar, wind and other renewable energy sources." data-ar="تعرفي على الطاقة الشمسية وطاقة الرياح ومصادر الطاقة المتجددة.">Learn about solar, wind and other renewable energy sources.</p>
+<a class="read" href="https://www.iea.org/" target="_blank" rel="noopener">IEA ↗</a>
+</div>
+</article>
+
+</div>
+<p id="noArticles" class="hidden" style="margin-top:20px" data-en="No articles found." data-ar="ملقيناش مقالات مطابقة.">No articles found.</p>
+</section>
+
+<!-- FACTS -->
+<section class="section container">
+<div class="section-head">
+<div>
+<span class="eyebrow" data-en="DID YOU KNOW?" data-ar="هل كنتِ تعرفي؟">DID YOU KNOW?</span>
+<h2 class="section-title" data-en="Facts worth knowing." data-ar="حقائق تستاهل تعرفيها.">Facts worth knowing.</h2>
+</div>
+</div>
+<div class="grid grid-3">
+<div class="card"><div class="card-icon">🌍</div><h3 data-en="One shared home" data-ar="بيتنا كلنا">One shared home</h3><p data-en="Earth is the only known planet that supports life. Protecting its ecosystems matters to all of us." data-ar="الأرض هي الكوكب الوحيد المعروف اللي بيدعم الحياة. حماية أنظمتها البيئية مسؤولية مشتركة.">Earth is the only known planet that supports life. Protecting its ecosystems matters to all of us.</p></div>
+<div class="card"><div class="card-icon">🐝</div><h3 data-en="Small but essential" data-ar="صغيرة لكن مهمة">Small but essential</h3><p data-en="Pollinators such as bees help many plants reproduce and support food production." data-ar="الملقحات زي النحل بتساعد نباتات كتير على التكاثر وبتساهم في إنتاج الغذاء.">Pollinators such as bees help many plants reproduce and support food production.</p></div>
+<div class="card"><div class="card-icon">🌱</div><h3 data-en="Every choice counts" data-ar="كل اختيار بيفرق">Every choice counts</h3><p data-en="Reducing unnecessary consumption can help reduce pressure on natural resources." data-ar="تقليل الاستهلاك غير الضروري بيساعد في تخفيف الضغط على الموارد الطبيعية.">Reducing unnecessary consumption can help reduce pressure on natural resources.</p></div>
+</div>
+</section>
+
+<!-- CHALLENGES -->
+<section class="section container" id="challenges">
+<div class="section-head">
+<div>
+<span class="eyebrow" data-en="TAKE ACTION" data-ar="ابدئي التغيير">TAKE ACTION</span>
+<h2 class="section-title" data-en="Your Eco Challenges." data-ar="تحدياتك البيئية.">Your Eco Challenges.</h2>
+<p class="section-desc" data-en="Small habits can become meaningful changes." data-ar="العادات الصغيرة ممكن تتحول لتغيير حقيقي.">Small habits can become meaningful changes.</p>
+</div>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<strong data-en="Your progress" data-ar="تقدمك">Your progress</strong>
+<strong id="progressText">0 / 5</strong>
+</div>
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+<p id="progressMessage" data-en="Start your first challenge today!" data-ar="ابدئي أول تحدي ليكي النهارده!">Start your first challenge today!</p>
+</div>
+
+<div class="grid grid-3" id="challengeGrid">
+<div class="card challenge-card" data-challenge="1"><div class="card-icon">🥤</div><span class="tag">DAY 01</span><h3 data-en="Bring your own bottle" data-ar="استخدمي زجاجتك الخاصة">Bring your own bottle</h3><p data-en="Avoid buying single-use plastic bottles today." data-ar="حاولي تتجنبي شراء زجاجات البلاستيك أحادية الاستخدام النهارده.">Avoid buying single-use plastic bottles today.</p><button class="btn btn-green" onclick="completeChallenge(1)" data-en="Complete challenge" data-ar="أنهيت التحدي">Complete challenge</button></div>
+
+<div class="card challenge-card" data-challenge="2"><div class="card-icon">💡</div><span class="tag">DAY 02</span><h3 data-en="Save electricity" data-ar="وفري الكهرباء">Save electricity</h3><p data-en="Switch off lights and devices you are not using." data-ar="اطفي الأنوار والأجهزة اللي مش بتستخدميها.">Switch off lights and devices you are not using.</p><button class="btn btn-green" onclick="completeChallenge(2)" data-en="Complete challenge" data-ar="أنهيت التحدي">Complete challenge</button></div>
+
+<div class="card challenge-card" data-challenge="3"><div class="card-icon">🛍️</div><span class="tag">DAY 03</span><h3 data-en="Reusable shopping bag" data-ar="شنطة تسوق قابلة لإعادة الاستخدام">Reusable shopping bag</h3><p data-en="Take a reusable bag when you go shopping." data-ar="خدي معاكي شنطة قابلة لإعادة الاستخدام وقت التسوق.">Take a reusable bag when you go shopping.</p><button class="btn btn-green" onclick="completeChallenge(3)" data-en="Complete challenge" data-ar="أنهيت التحدي">Complete challenge</button></div>
+
+<div class="card challenge-card" data-challenge="4"><div class="card-icon">🚶</div><span class="tag">DAY 04</span><h3 data-en="Walk when possible" data-ar="امشي لما تقدري">Walk when possible</h3><p data-en="Choose walking for a short and safe journey." data-ar="اختاري المشي في المشاوير القصيرة والآمنة.">Choose walking for a short and safe journey.</p><button class="btn btn-green" onclick="completeChallenge(4)" data-en="Complete challenge" data-ar="أنهيت التحدي">Complete challenge</button></div>
+
+<div class="card challenge-card" data-challenge="5"><div class="card-icon">🌿</div><span class="tag">DAY 05</span><h3 data-en="Learn something new" data-ar="اتعلمي حاجة جديدة">Learn something new</h3><p data-en="Read about one environmental issue and share what you learned." data-ar="اقرئي عن قضية بيئية وشاركي حاجة جديدة اتعلمتيها.">Read about one environmental issue and share what you learned.</p><button class="btn btn-green" onclick="completeChallenge(5)" data-en="Complete challenge" data-ar="أنهيت التحدي">Complete challenge</button></div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="section container">
+<div class="quiz-box">
+<span class="eyebrow" style="color:var(--green)" data-en="TEST YOUR KNOWLEDGE" data-ar="اختبري معلوماتك">TEST YOUR KNOWLEDGE</span>
+<h2 class="section-title" data-en="Myth or fact?" data-ar="حقيقة ولا خرافة؟">Myth or fact?</h2>
+<p id="quizQuestion" data-en="Recycling alone is enough to solve the plastic pollution problem." data-ar="إعادة التدوير وحدها كفاية لحل مشكلة التلوث البلاستيكي.">Recycling alone is enough to solve the plastic pollution problem.</p>
+<div class="quiz-options">
+<button onclick="answerQuiz(false)" data-en="Myth" data-ar="خرافة">Myth</button>
+<button onclick="answerQuiz(true)" data-en="Fact" data-ar="حقيقة">Fact</button>
+</div>
+<div id="quizFeedback"></div>
+<button class="btn btn-green" style="margin-top:20px" onclick="newQuestion()" data-en="Next question ↗" data-ar="السؤال التالي ↗">Next question ↗</button>
+</div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section container" id="community">
+<div class="community-box">
+<span class="eyebrow" data-en="YOUR VOICE MATTERS" data-ar="صوتك مهم">YOUR VOICE MATTERS</span>
+<h2 class="section-title" data-en="Let's talk about our planet." data-ar="يلا نتكلم عن كوكبنا.">Let's talk about our planet.</h2>
+<p class="section-desc" style="margin-bottom:25px;color:#344335" data-en="Share an idea, ask a question or tell us about an environmental action you took." data-ar="شاركي فكرة أو اسألي سؤال أو احكيلنا عن خطوة بيئية عملتيها.">Share an idea, ask a question or tell us about an environmental action you took.</p>
+
+<textarea id="postInput" maxlength="500" placeholder="What's on your mind?"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+<small id="charCount">0 / 500</small>
+<button class="btn" onclick="publishPost()" data-en="Publish post ↗" data-ar="انشري المشاركة ↗">Publish post ↗</button>
+</div>
+<p id="postNotice" style="margin-top:12px;font-weight:700"></p>
+</div>
+
+<div style="margin-top:35px">
+<div class="section-head">
+<h2 data-en="Community voices" data-ar="أصوات المجتمع">Community voices</h2>
+<span class="tag" data-en="LOCAL DEMO" data-ar="نسخة تجريبية محلية">LOCAL DEMO</span>
+</div>
+<div id="postsContainer"></div>
+<p id="emptyPosts" class="section-desc" data-en="Be the first to share an idea!" data-ar="كوني أول واحدة تشارك فكرة!">Be the first to share an idea!</p>
+</div>
+</section>
+
+<!-- RESOURCES -->
+<section class="section container">
+<div class="section-head">
+<div>
+<span class="eyebrow" data-en="GO DEEPER" data-ar="مصادر موثوقة">GO DEEPER</span>
+<h2 class="section-title" data-en="Explore trusted resources." data-ar="اكتشفي مصادر موثوقة.">Explore trusted resources.</h2>
+</div>
+</div>
+<div class="grid grid-3">
+<a class="card" href="https://www.unep.org/" target="_blank" rel="noopener"><div class="card-icon">🌐</div><h3>UN Environment Programme</h3><p data-en="Global environmental information and initiatives." data-ar="معلومات ومبادرات بيئية عالمية.">Global environmental information and initiatives.</p><span class="read">Visit website ↗</span></a>
+<a class="card" href="https://climate.nasa.gov/" target="_blank" rel="noopener"><div class="card-icon">🛰️</div><h3>NASA Climate</h3><p data-en="Climate science, evidence and research." data-ar="علوم المناخ والأدلة والأبحاث.">Climate science, evidence and research.</p><span class="read">Visit website ↗</span></a>
+<a class="card" href="https://www.worldwildlife.org/" target="_blank" rel="noopener"><div class="card-icon">🐼</div><h3>World Wildlife Fund</h3><p data-en="Wildlife and nature conservation." data-ar="حماية الحياة البرية والطبيعة.">Wildlife and nature conservation.</p><span class="read">Visit website ↗</span></a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<a href="#home" class="logo" style="color:white">🌱 EcoVerse</a>
+<p data-en="A space for the generation that wants to make a difference." data-ar="مساحة لجيل عايز يعمل فرق حقيقي.">A space for the generation that wants to make a difference.</p>
+</div>
+<div>
+<h4 data-en="Explore" data-ar="استكشفي">Explore</h4>
+<a href="#discover" data-en="Environmental topics" data-ar="القضايا البيئية">Environmental topics</a>
+<a href="#articles" data-en="Articles" data-ar="المقالات">Articles</a>
+<a href="#challenges" data-en="Challenges" data-ar="التحديات">Challenges</a>
+</div>
+<div>
+<h4 data-en="Community" data-ar="المجتمع">Community</h4>
+<a href="#community" data-en="Join the conversation" data-ar="شاركي في الحوار">Join the conversation</a>
+<a href="#community" data-en="Share an idea" data-ar="شاركي فكرة">Share an idea</a>
+</div>
+</div>
+<div class="copyright">
+© 2026 EcoVerse. <span data-en="One planet. One responsibility." data-ar="كوكب واحد. مسؤولية واحدة.">One planet. One responsibility.</span>
+</div>
+</div>
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* LANGUAGE */
+let currentLang=localStorage.getItem("ecoLanguage")||"en";
+
+function applyLanguage(){
+document.documentElement.lang=currentLang;
+document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+document.body.classList.toggle("ar",currentLang==="ar");
+
+document.querySelectorAll("[data-en]").forEach(el=>{
+el.textContent=el.dataset[currentLang];
+});
+
+document.getElementById("langButton").textContent=
+currentLang==="en"?"العربية":"English";
+
+document.getElementById("postInput").placeholder=
+currentLang==="en"?"What's on your mind?":"إيه اللي في بالك؟";
+
+document.getElementById("articleSearch").placeholder=
+currentLang==="en"?"Search articles...":"ابحثي في المقالات...";
+
+renderPosts();
+updateProgress();
+}
+
+function toggleLanguage(){
+currentLang=currentLang==="en"?"ar":"en";
+localStorage.setItem("ecoLanguage",currentLang);
+applyLanguage();
+}
+
+/* MOBILE MENU */
+function toggleMenu(){
+document.getElementById("navlinks").classList.toggle("open");
+}
+document.querySelectorAll(".navlinks a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navlinks").classList.remove("open");
+});
+});
+
+/* TOAST */
+function showToast(message){
+let toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.remove("hidden");
+setTimeout(()=>toast.classList.add("hidden"),2300);
+}
+
+/* ARTICLE SEARCH */
+function searchArticles(){
+let query=document.getElementById("articleSearch").value.toLowerCase();
+let cards=document.querySelectorAll("#articleGrid article");
+let visible=0;
+
+cards.forEach(card=>{
+let match=card.dataset.search.includes(query)||
+card.textContent.toLowerCase().includes(query);
+card.style.display=match?"":"none";
+if(match)visible++;
+});
+
+document.getElementById("noArticles").classList.toggle("hidden",visible!==0);
+}
+
+/* CHALLENGES */
+let completed=JSON.parse(localStorage.getItem("ecoChallenges")||"[]");
+
+function completeChallenge(id){
+if(completed.includes(id)){
+showToast(currentLang==="en"?"Already completed!":"التحدي ده خلصتيه قبل كده!");
+return;
+}
+completed.push(id);
+localStorage.setItem("ecoChallenges",JSON.stringify(completed));
+updateProgress();
+showToast(currentLang==="en"?"Challenge completed! 🌱":"أحسنتِ! خلصتي التحدي 🌱");
+}
+
+function updateProgress(){
+let count=completed.length;
+document.getElementById("progressText").textContent=count+" / 5";
+document.getElementById("progressFill").style.width=(count/5*100)+"%";
+
+document.querySelectorAll("[data-challenge]").forEach(card=>{
+let id=Number(card.dataset.challenge);
+let done=completed.includes(id);
+card.classList.toggle("done",done);
+let btn=card.querySelector("button");
+btn.disabled=done;
+btn.textContent=done?
+(currentLang==="en"?"Completed ✓":"تم ✓"):
+(currentLang==="en"?"Complete challenge":"أنهيت التحدي");
+});
+
+document.getElementById("progressMessage").textContent=
+count===5?
+(currentLang==="en"?"Amazing! You completed all challenges! 🎉":"رائع! خلصتي كل التحديات! 🎉"):
+(currentLang==="en"?"Keep going. Every action counts!":"كملي، كل خطوة بتفرق!");
+}
+
+/* QUIZ */
+const questions=[
+{
+en:"Recycling alone is enough to solve the plastic pollution problem.",
+ar:"إعادة التدوير وحدها كفاية لحل مشكلة التلوث البلاستيكي.",
+answer:false,
+whyEn:"Correct! Reducing consumption and reusing products are also important.",
+whyAr:"صح! تقليل الاستهلاك وإعادة الاستخدام مهمين كمان."
+},
+{
+en:"Trees can absorb carbon dioxide from the atmosphere.",
+ar:"الأشجار بتقدر تمتص ثاني أكسيد الكربون من الجو.",
+answer:true,
+whyEn:"Correct! Trees absorb carbon dioxide during photosynthesis.",
+whyAr:"صح! الأشجار بتمتص ثاني أكسيد الكربون خلال عملية البناء الضوئي."
+},
+{
+en:"Renewable energy sources include solar and wind power.",
+ar:"مصادر الطاقة المتجددة بتشمل الطاقة الشمسية وطاقة الرياح.",
+answer:true,
+whyEn:"Correct! Solar and wind are renewable energy sources.",
+whyAr:"صح! الطاقة الشمسية وطاقة الرياح من مصادر الطاقة المتجددة."
+},
+{
+en:"Water is an unlimited resource that never needs conservation.",
+ar:"المياه مورد لا نهائي ومش محتاج نحافظ عليه.",
+answer:false,
+whyEn:"Correct! Freshwater is limited and needs responsible management.",
+whyAr:"صح! المياه العذبة محدودة ولازم نحافظ عليها."
+}
+];
+
+let questionIndex=0;
+function answerQuiz(choice){
+let q=questions[questionIndex];
+let correct=choice===q.answer;
+let feedback=document.getElementById("quizFeedback");
+feedback.textContent=correct?
+(currentLang==="en"?"✓ "+q.whyEn:"✓ "+q.whyAr):
+(currentLang==="en"?"Not quite! "+q.whyEn:"مش بالضبط! "+q.whyAr);
+feedback.style.color=correct?"#d8f36a":"#ffc6a5";
+}
+
+function newQuestion(){
+questionIndex=(questionIndex+1)%questions.length;
+document.getElementById("quizQuestion").textContent=
+questions[questionIndex][currentLang];
+document.getElementById("quizFeedback").textContent="";
+}
+
+/* COMMUNITY */
+let posts=JSON.parse(localStorage.getItem("ecoPosts")||"[]");
+
+document.getElementById("postInput").addEventListener("input",function(){
+document.getElementById("charCount").textContent=this.value.length+" / 500";
+});
+
+function publishPost(){
+let input=document.getElementById("postInput");
+let content=input.value.trim();
+
+if(!content){
+showToast(currentLang==="en"?"Write something first!":"اكتبي حاجة الأول!");
+return;
+}
+
+posts.unshift({
+id:Date.now(),
+content:content,
+likes:0,
+liked:false,
+date:new Date().toLocaleDateString()
+});
+
+localStorage.setItem("ecoPosts",JSON.stringify(posts));
+input.value="";
+document.getElementById("charCount").textContent="0 / 500";
+renderPosts();
+showToast(currentLang==="en"?"Your post was published!":"تم نشر مشاركتك!");
+}
+
+function likePost(id){
+let post=posts.find(p=>p.id===id);
+if(!post)return;
+post.liked=!post.liked;
+post.likes+=post.liked?1:-1;
+localStorage.setItem("ecoPosts",JSON.stringify(posts));
+renderPosts();
+}
+
+function deletePost(id){
+posts=posts.filter(p=>p.id!==id);
+localStorage.setItem("ecoPosts",JSON.stringify(posts));
+renderPosts();
+}
+
+function renderPosts(){
+let container=document.getElementById("postsContainer");
+let empty=document.getElementById("emptyPosts");
+container.innerHTML="";
+empty.classList.toggle("hidden",posts.length>0);
+
+posts.forEach(post=>{
+let card=document.createElement("div");
+card.className="post-card";
+
+let head=document.createElement("div");
+head.className="post-head";
+
+let author=document.createElement("strong");
+author.textContent="🌱 EcoVerse Member";
+
+let date=document.createElement("small");
+date.textContent=post.date;
+
+head.append(author,date);
+
+let content=document.createElement("p");
+content.textContent=post.content;
+
+let actions=document.createElement("div");
+actions.className="post-actions";
+
+let like=document.createElement("button");
+like.textContent=(post.liked?"❤️ ":"♡ ")+post.likes;
+like.onclick=()=>likePost(post.id);
+
+let del=document.createElement("button");
+del.textContent=currentLang==="en"?"Delete":"حذف";
+del.onclick=()=>deletePost(post.id);
+
+actions.append(like,del);
+card.append(head,content,actions);
+container.append(card);
+});
+}
+
+/* INITIALIZE */
+applyLanguage();
+</script>
+
+</body>
+</html>
